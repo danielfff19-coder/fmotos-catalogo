@@ -5,7 +5,7 @@ const WHATSAPP_NUMERO = "51934861656";
 const FACEBOOK_USUARIO = "fmotos"; // Cambia esto por el usuario de tu página de Facebook
 
 // Pega aquí el enlace CSV de tu Google Sheets cuando lo tengas (entre las comillas)
-const GOOGLE_SHEETS_CSV_URL = ""; 
+const GOOGLE_SHEETS_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTL6ctLjfFBfmF9_H_xHropi7oA4Po6zW21PYl23Fv-ka3rjsSkXfptLutOX845qCmHEOf2mOhwxXLN/pub?output=csv"; 
 
 // Productos de ejemplo (se mostrarán mientras no pongas tu enlace de Google Sheets)
 let productos = [
