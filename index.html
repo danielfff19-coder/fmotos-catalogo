@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FMOTOS | Catálogo de Motos y Accesorios</title>
+  <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- BARRA SUPERIOR -->
+  <header class="navbar">
+    <div class="logo">
+      <i class="fa-solid fa-motorcycle"></i> FMOTOS
+    </div>
+    <div class="search-box">
+      <input type="text" id="buscador" placeholder="Buscar moto, marca, casco o accesorio...">
+      <i class="fa-solid fa-magnifying-glass"></i>
+    </div>
+    <div class="nav-actions">
+      <a href="https://wa.me/51934861656?text=Hola%20FMOTOS,%20quisiera%20hacer%20una%20consulta" target="_blank" class="btn-top-ws">
+        <i class="fa-brands fa-whatsapp"></i> Contacto
+      </a>
+    </div>
+  </header>
+
+  <!-- BANNER PRINCIPAL -->
+  <section class="banner-principal">
+    <div class="banner-content">
+      <h1>FMOTOS</h1>
+      <p>Motos Lineales • Cascos Certificados • Repuestos y Accesorios</p>
+      <div class="banner-info">
+        <span><i class="fa-brands fa-whatsapp"></i> 934 861 656</span>
+        <span><i class="fa-solid fa-clock"></i> Atención directa por WhatsApp y Facebook</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORÍAS CIRCULARES (Como en tu imagen) -->
+  <section class="categorias-section">
+    <h2>Catálogos</h2>
+    <div class="categorias-grid" id="categorias-container">
+      <div class="cat-item active" data-cat="Todos">
+        <div class="cat-circle"><i class="fa-solid fa-border-all"></i></div>
+        <span>TODOS</span>
+      </div>
+      <div class="cat-item" data-cat="Motos Lineales">
+        <div class="cat-circle"><i class="fa-solid fa-motorcycle"></i></div>
+        <span>MOTOS LINEALES</span>
+      </div>
+      <div class="cat-item" data-cat="Cascos">
+        <div class="cat-circle"><i class="fa-solid fa-helmet-safety"></i></div>
+        <span>CASCOS</span>
+      </div>
+      <div class="cat-item" data-cat="Guantes e Indumentaria">
+        <div class="cat-circle"><i class="fa-solid fa-mitten"></i></div>
+        <span>INDUMENTARIA</span>
+      </div>
+      <div class="cat-item" data-cat="Baúles y Parrillas">
+        <div class="cat-circle"><i class="fa-solid fa-box"></i></div>
+        <span>BAÚLES</span>
+      </div>
+      <div class="cat-item" data-cat="Llantas y Repuestos">
+        <div class="cat-circle"><i class="fa-solid fa-gear"></i></div>
+        <span>REPUESTOS</span>
+      </div>
+      <div class="cat-item" data-cat="Seguridad y Luces">
+        <div class="cat-circle"><i class="fa-solid fa-lightbulb"></i></div>
+        <span>LUCES / ALARMAS</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATÁLOGO DE PRODUCTOS -->
+  <main class="productos-section">
+    <div class="section-header">
+      <h2 id="titulo-categoria">Todos los productos</h2>
+      <span id="contador-productos">0 productos</span>
+    </div>
+    <div class="productos-grid" id="productos-grid">
+      <!-- Aquí se cargan automáticamente tus productos -->
+    </div>
+  </main>
+
+  <!-- VENTANA EMERGENTE (FICHA TÉCNICA Y ESPECIFICACIONES) -->
+  <div class="modal-overlay" id="modal-producto">
+    <div class="modal-box">
+      <button class="modal-close" id="cerrar-modal">&times;</button>
+      <div class="modal-body">
+        <div class="modal-img">
+          <img id="modal-imagen" src="" alt="Producto">
+        </div>
+        <div class="modal-info">
+          <span class="badge-marca" id="modal-marca">MARCA</span>
+          <span class="badge-cat" id="modal-categoria">Categoría</span>
+          <h2 id="modal-modelo">Modelo del Producto</h2>
+          <p class="modal-cilindrada" id="modal-cilindrada"></p>
+          <div class="modal-precio" id="modal-precio">S/ 0</div>
+          
+          <h4>Especificaciones técnicas:</h4>
+          <ul id="modal-specs" class="specs-list"></ul>
+
+          <div class="modal-botones">
+            <a id="btn-modal-ws" href="#" target="_blank" class="btn-ws">
+              <i class="fa-brands fa-whatsapp"></i> Consultar por WhatsApp
+            </a>
+            <a id="btn-modal-fb" href="#" target="_blank" class="btn-fb">
+              <i class="fa-brands fa-facebook-messenger"></i> Consultar por Facebook
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTÓN FLOTANTE DE WHATSAPP -->
+  <a href="https://wa.me/51934861656?text=Hola%20FMOTOS,%20vengo%20de%20su%20catálogo%20web" target="_blank" class="float-ws">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <script src="app.js"></script>
+</body>
+</html>
