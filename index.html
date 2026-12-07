@@ -57,6 +57,7 @@
     }
 
     .brand-link {
+      position: relative;
       text-decoration: none;
       font-weight: 900;
       font-size: 1.25rem;
@@ -66,6 +67,17 @@
       align-items: center;
       gap: 10px;
       text-transform: uppercase;
+    }
+
+    /* DETALLE NAVIDEÑO: GORRO DE NAVIDAD MATE SOBRE EL LOGO */
+    .gorro-navidad {
+      position: absolute;
+      top: -12px;
+      left: -8px;
+      width: 24px;
+      height: 24px;
+      transform: rotate(-18deg);
+      pointer-events: none;
     }
 
     .brand-badge {
@@ -138,6 +150,83 @@
     .btn-contacto-top:hover {
       transform: translateY(-1px);
       opacity: 0.95;
+    }
+
+    /* GUIRNALDA DE LUCES NAVIDEÑAS BAJO LA BARRA SUPERIOR */
+    .guirnalda-navidad {
+      position: fixed;
+      top: 58px;
+      left: 0;
+      right: 0;
+      z-index: 115;
+      display: flex;
+      justify-content: space-around;
+      padding: 0 2%;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .guirnalda-navidad::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: rgba(123, 155, 199, 0.22);
+    }
+
+    .bombilla {
+      width: 8px;
+      height: 12px;
+      border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
+      margin-top: 2px;
+      position: relative;
+      animation: parpadeoMate 2.6s infinite ease-in-out;
+    }
+
+    .bombilla::before {
+      content: "";
+      position: absolute;
+      top: -3px;
+      left: 2px;
+      width: 4px;
+      height: 3px;
+      background: #23385c;
+      border-radius: 1px;
+    }
+
+    .bombilla:nth-child(3n+1) {
+      background: #c43248;
+      box-shadow: 0 3px 10px rgba(196, 50, 72, 0.45);
+      animation-delay: 0s;
+    }
+
+    .bombilla:nth-child(3n+2) {
+      background: #6f97cf;
+      box-shadow: 0 3px 10px rgba(111, 151, 207, 0.45);
+      animation-delay: 0.85s;
+    }
+
+    .bombilla:nth-child(3n+3) {
+      background: #d4a657;
+      box-shadow: 0 3px 10px rgba(212, 166, 87, 0.4);
+      animation-delay: 1.7s;
+    }
+
+    @keyframes parpadeoMate {
+      0%, 100% { opacity: 0.42; transform: scale(0.95); }
+      50% { opacity: 0.95; transform: scale(1.06); }
+    }
+
+    /* CANVAS DE NIEVE SUAVE (NO INTERFIERE CON CLICS) */
+    #nieve-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 130;
     }
 
     /* HERO ESTILO ÉTERIÓN CON MEZCLA SUAVE AZUL Y ROJO MATE */
@@ -734,9 +823,18 @@
 </head>
 <body>
 
+  <!-- NIEVE SUAVE NAVIDEÑA -->
+  <canvas id="nieve-canvas"></canvas>
+
   <!-- BARRA SUPERIOR -->
   <header class="navbar" id="navbar">
     <a href="#" class="brand-link">
+      <!-- GORRITO NAVIDEÑO EN EL LOGO -->
+      <svg class="gorro-navidad" viewBox="0 0 64 64" fill="none">
+        <path d="M12 44 C16 20, 36 10, 52 22 C44 26, 42 36, 44 44 Z" fill="#a82438"/>
+        <rect x="9" y="41" width="38" height="8" rx="4" fill="#d9e4f5"/>
+        <circle cx="53" cy="23" r="5.5" fill="#d9e4f5"/>
+      </svg>
       <span class="brand-badge"></span>
       <span>FMOTOS</span>
     </a>
@@ -754,6 +852,9 @@
       </a>
     </div>
   </header>
+
+  <!-- GUIRNALDA DE LUCES NAVIDEÑAS -->
+  <div class="guirnalda-navidad" id="guirnalda"></div>
 
   <!-- HERO ESTILO ÉTERIÓN: TEXTO GIGANTE DETRÁS + MOTO A PANTALLA COMPLETA -->
   <section class="hero-eterion" id="hero">
@@ -848,10 +949,11 @@
   </a>
 
   <footer>
-    <p><strong>FMOTOS</strong> • Vitrina de Motos y Accesorios • WhatsApp: <strong>934 861 656</strong></p>
+    <p><strong>FMOTOS</strong> • Felices Fiestas y Próspero Año • WhatsApp: <strong>934 861 656</strong></p>
   </footer>
 
   <script>
+    // PARALLAX HERO
     const heroEl = document.getElementById("hero");
     const navbarEl = document.getElementById("navbar");
 
@@ -869,8 +971,61 @@
         heroEl.style.setProperty("--parallax-zoom", zoomFactor);
       }
     }, { passive: true });
+
+    // DECORACIÓN NAVIDEÑA 1: BOMBILLAS EN LA GUIRNALDA SUPERIOR
+    const guirnalda = document.getElementById("guirnalda");
+    const totalBombillas = Math.max(14, Math.floor(window.innerWidth / 55));
+    for (let i = 0; i < totalBombillas; i++) {
+      const b = document.createElement("span");
+      b.className = "bombilla";
+      guirnalda.appendChild(b);
+    }
+
+    // DECORACIÓN NAVIDEÑA 2: COPOS DE NIEVE SUAVES
+    const canvas = document.getElementById("nieve-canvas");
+    const ctx = canvas.getContext("2d");
+    let ancho = (canvas.width = window.innerWidth);
+    let alto = (canvas.height = window.innerHeight);
+
+    window.addEventListener("resize", () => {
+      ancho = canvas.width = window.innerWidth;
+      alto = canvas.height = window.innerHeight;
+    });
+
+    const copos = Array.from({ length: 48 }, () => ({
+      x: Math.random() * ancho,
+      y: Math.random() * alto,
+      r: Math.random() * 2.2 + 0.8,
+      velY: Math.random() * 0.65 + 0.25,
+      velX: (Math.random() - 0.5) * 0.35,
+      opacidad: Math.random() * 0.45 + 0.15
+    }));
+
+    function animarNieve() {
+      ctx.clearRect(0, 0, ancho, alto);
+      copos.forEach(c => {
+        ctx.beginPath();
+        ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(205, 222, 248, ${c.opacidad})`;
+        ctx.fill();
+
+        c.y += c.velY;
+        c.x += c.velX;
+
+        if (c.y > alto) {
+          c.y = -5;
+          c.x = Math.random() * ancho;
+        }
+        if (c.x > ancho) c.x = 0;
+        if (c.x < 0) c.x = ancho;
+      });
+      requestAnimationFrame(animarNieve);
+    }
+    animarNieve();
   </script>
 
   <script src="app.js"></script>
+</body>
+</html>
 </body>
 </html>
