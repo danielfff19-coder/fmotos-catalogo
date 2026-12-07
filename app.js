@@ -5,7 +5,7 @@ const WHATSAPP_NUMERO = "51934861656";
 const FACEBOOK_USUARIO = "fmotos"; // Cambia por el usuario exacto de tu página de Facebook
 
 // Pega aquí el enlace CSV de tu Google Sheets entre las comillas (déjalo vacío "" para usar los productos de ejemplo):
-const GOOGLE_SHEETS_CSV_URL = "";
+const GOOGLE_SHEETS_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTL6ctLjfFBfmF9_H_xHropi7oA4Po6zW21PYl23Fv-ka3rjsSkXfptLutOX845qCmHEOf2mOhwxXLN/pub?output=csv";
 
 const SVG_WHATSAPP = `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.453 3.484 1.328 5.016l-1.391 5.078 5.203-1.359c1.469.797 3.125 1.219 4.828 1.219 5.516 0 9.969-4.453 9.969-9.969 0-5.516-4.453-9.981-9.969-9.981zm5.813 14.125c-.25.703-1.438 1.344-1.984 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.016-1.313-4.984-4.344-5.141-4.547-.156-.203-1.234-1.641-1.234-3.125 0-1.484.781-2.219 1.063-2.516.281-.297.609-.375.813-.375.203 0 .406 0 .578.016.188.016.438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.281.5-.141.172-.297.391-.422.516-.141.141-.297.297-.125.594.172.297.766 1.266 1.641 2.047 1.125 1 2.078 1.313 2.375 1.453.297.141.469.125.641-.078.172-.203.734-.859.938-1.156.203-.297.391-.25.672-.156.281.094 1.766.828 2.063.984.297.156.5.234.578.359.078.125.078.734-.172 1.438z"/></svg>`;
 
