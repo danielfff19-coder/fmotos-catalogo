@@ -69,7 +69,6 @@
       text-transform: uppercase;
     }
 
-    /* DETALLE NAVIDEÑO: GORRO DE NAVIDAD MATE SOBRE EL LOGO */
     .gorro-navidad {
       position: absolute;
       top: -12px;
@@ -152,7 +151,7 @@
       opacity: 0.95;
     }
 
-    /* GUIRNALDA DE LUCES NAVIDEÑAS BAJO LA BARRA SUPERIOR */
+    /* GUIRNALDA DE LUCES Y LAZOS NAVIDEÑOS */
     .guirnalda-navidad {
       position: fixed;
       top: 58px;
@@ -160,6 +159,7 @@
       right: 0;
       z-index: 115;
       display: flex;
+      align-items: flex-start;
       justify-content: space-around;
       padding: 0 2%;
       pointer-events: none;
@@ -214,9 +214,28 @@
       animation-delay: 1.7s;
     }
 
+    .lazo-guirnalda {
+      width: 22px;
+      height: 18px;
+      margin-top: 1px;
+      flex-shrink: 0;
+    }
+
     @keyframes parpadeoMate {
       0%, 100% { opacity: 0.42; transform: scale(0.95); }
       50% { opacity: 0.95; transform: scale(1.06); }
+    }
+
+    /* ÁRBOL NAVIDEÑO SUTIL EN LA ESQUINA INFERIOR IZQUIERDA DEL HERO */
+    .arbol-navidad-hero {
+      position: absolute;
+      bottom: 24px;
+      left: 3.5%;
+      width: 86px;
+      height: 112px;
+      z-index: 4;
+      pointer-events: none;
+      opacity: 0.9;
     }
 
     /* CANVAS DE NIEVE SUAVE (NO INTERFIERE CON CLICS) */
@@ -245,7 +264,6 @@
         linear-gradient(180deg, #112240 0%, #0a1426 65%, #070e1c 100%);
     }
 
-    /* TÍTULO GIGANTE DETRÁS DE LA MOTO CON DEGRADADO ARMÓNICO AZUL -> ROJO MATE */
     .hero-gigante-detras {
       position: absolute;
       top: 14%;
@@ -277,7 +295,6 @@
       opacity: 0.92;
     }
 
-    /* MOTO A PANTALLA COMPLETA */
     .hero-moto-capa {
       position: absolute;
       inset: 0;
@@ -299,7 +316,6 @@
       -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.45) 18%, rgba(0,0,0,1) 42%, rgba(0,0,0,1) 82%, transparent 100%);
     }
 
-    /* MEZCLA DE SOMBRA INFERIOR EN AZUL Y ROJO MATE */
     .hero-sombra-inferior {
       position: absolute;
       inset: 0;
@@ -315,7 +331,6 @@
         );
     }
 
-    /* BOTONES DEL HERO CON MEZCLA DE COLORES */
     .hero-cta-flotante {
       position: relative;
       z-index: 4;
@@ -809,6 +824,11 @@
       padding: 26px 5%;
       border-top: 1px solid var(--borde-mixto);
       font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     footer strong {
@@ -818,6 +838,7 @@
     @media (max-width: 820px) {
       .nav-center { display: none; }
       .modal-grid { grid-template-columns: 1fr; }
+      .arbol-navidad-hero { width: 64px; height: 86px; bottom: 18px; left: 16px; }
     }
   </style>
 </head>
@@ -832,8 +853,8 @@
       <!-- GORRITO NAVIDEÑO EN EL LOGO -->
       <svg class="gorro-navidad" viewBox="0 0 64 64" fill="none">
         <path d="M12 44 C16 20, 36 10, 52 22 C44 26, 42 36, 44 44 Z" fill="#a82438"/>
-        <rect x="9" y="41" width="38" height="8" rx="4" fill="#d9e4f5"/>
-        <circle cx="53" cy="23" r="5.5" fill="#d9e4f5"/>
+        <rect x="9" y="41" width="38" height="8" rx="4" fill="#b8cae6"/>
+        <circle cx="53" cy="23" r="5.5" fill="#b8cae6"/>
       </svg>
       <span class="brand-badge"></span>
       <span>FMOTOS</span>
@@ -853,7 +874,7 @@
     </div>
   </header>
 
-  <!-- GUIRNALDA DE LUCES NAVIDEÑAS -->
+  <!-- GUIRNALDA DE LUCES Y LAZOS NAVIDEÑOS -->
   <div class="guirnalda-navidad" id="guirnalda"></div>
 
   <!-- HERO ESTILO ÉTERIÓN: TEXTO GIGANTE DETRÁS + MOTO A PANTALLA COMPLETA -->
@@ -867,6 +888,30 @@
     </div>
 
     <div class="hero-sombra-inferior"></div>
+
+    <!-- ÁRBOL NAVIDEÑO CON LAZO Y ESFERAS EN AZUL Y ROJO MATE -->
+    <svg class="arbol-navidad-hero" viewBox="0 0 120 155" fill="none">
+      <!-- Tronco -->
+      <rect x="52" y="132" width="16" height="16" rx="2" fill="#5c3a28"/>
+      <!-- Capas del árbol en verde pino apagado / azulado -->
+      <polygon points="60,18 28,62 92,62" fill="#1b4d3e"/>
+      <polygon points="60,46 20,96 100,96" fill="#164034"/>
+      <polygon points="60,76 14,132 106,132" fill="#12352b"/>
+      <!-- Estrella dorada mate -->
+      <polygon points="60,6 63,13 71,13 65,18 67,25 60,21 53,25 55,18 49,13 57,13" fill="#d4a657"/>
+      <!-- Esferas en rojo y azul mate -->
+      <circle cx="46" cy="54" r="4.5" fill="#c43248"/>
+      <circle cx="73" cy="56" r="4.5" fill="#6f97cf"/>
+      <circle cx="38" cy="88" r="5" fill="#6f97cf"/>
+      <circle cx="62" cy="84" r="4.5" fill="#c43248"/>
+      <circle cx="82" cy="90" r="5" fill="#c43248"/>
+      <circle cx="45" cy="120" r="5" fill="#c43248"/>
+      <circle cx="75" cy="120" r="5" fill="#6f97cf"/>
+      <!-- Lazo en la punta del árbol -->
+      <path d="M52 34 C46 28, 42 36, 52 38 C42 40, 46 48, 52 42 Z" fill="#c43248"/>
+      <path d="M68 34 C74 28, 78 36, 68 38 C78 40, 74 48, 68 42 Z" fill="#c43248"/>
+      <circle cx="60" cy="38" r="3.5" fill="#7b9bc7"/>
+    </svg>
 
     <div class="hero-cta-flotante">
       <a href="https://wa.me/51934861656?text=Hola%20FMOTOS,%20quiero%20consultar%20por%20la%20CFMOTO%20250SR%20y%20sus%20motos" target="_blank" class="btn-hero-mix">
@@ -949,6 +994,12 @@
   </a>
 
   <footer>
+    <!-- LAZO NAVIDEÑO EN EL PIE DE PÁGINA -->
+    <svg width="22" height="18" viewBox="0 0 40 32" fill="none">
+      <path d="M16 14 C8 4, 2 14, 16 17 C2 20, 8 30, 16 20 Z" fill="#a82438"/>
+      <path d="M24 14 C32 4, 38 14, 24 17 C38 20, 32 30, 24 20 Z" fill="#1d3f73"/>
+      <circle cx="20" cy="17" r="4.5" fill="#d98290"/>
+    </svg>
     <p><strong>FMOTOS</strong> • Felices Fiestas y Próspero Año • WhatsApp: <strong>934 861 656</strong></p>
   </footer>
 
@@ -972,16 +1023,29 @@
       }
     }, { passive: true });
 
-    // DECORACIÓN NAVIDEÑA 1: BOMBILLAS EN LA GUIRNALDA SUPERIOR
+    // GUIRNALDA CON BOMBILLAS Y LAZOS INTERCALADOS
     const guirnalda = document.getElementById("guirnalda");
-    const totalBombillas = Math.max(14, Math.floor(window.innerWidth / 55));
-    for (let i = 0; i < totalBombillas; i++) {
-      const b = document.createElement("span");
-      b.className = "bombilla";
-      guirnalda.appendChild(b);
+    const totalElementos = Math.max(14, Math.floor(window.innerWidth / 65));
+    for (let i = 0; i < totalElementos; i++) {
+      if (i % 5 === 2) {
+        const colorLazo = i % 10 === 2 ? "#c43248" : "#5e82b5";
+        const lazo = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        lazo.setAttribute("viewBox", "0 0 40 32");
+        lazo.setAttribute("class", "lazo-guirnalda");
+        lazo.innerHTML = `
+          <path d="M16 14 C8 4, 2 14, 16 17 C2 20, 8 30, 16 20 Z" fill="${colorLazo}"/>
+          <path d="M24 14 C32 4, 38 14, 24 17 C38 20, 32 30, 24 20 Z" fill="${colorLazo}"/>
+          <circle cx="20" cy="17" r="4" fill="#d4a657"/>
+        `;
+        guirnalda.appendChild(lazo);
+      } else {
+        const b = document.createElement("span");
+        b.className = "bombilla";
+        guirnalda.appendChild(b);
+      }
     }
 
-    // DECORACIÓN NAVIDEÑA 2: COPOS DE NIEVE SUAVES
+    // COPOS DE NIEVE SUAVES
     const canvas = document.getElementById("nieve-canvas");
     const ctx = canvas.getContext("2d");
     let ancho = (canvas.width = window.innerWidth);
